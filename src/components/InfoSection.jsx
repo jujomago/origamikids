@@ -1,7 +1,9 @@
-import { CalendarDays, Clock3, MapPin, Sparkles, Timer, Users } from 'lucide-react'
+import { CalendarDays, Clock3, ExternalLink, MapPin, Sparkles, Timer, Users } from 'lucide-react'
 import Reveal from './ui/Reveal'
 import SectionHeading from './ui/SectionHeading'
 import { Plane } from './art/Figures'
+import AreaMap from './AreaMap'
+import { LOCATION, MAPS_URL } from '../lib/location'
 
 const days = [
   { weekday: 'Mié', number: '16', tone: 'bg-sun-soft text-sun-deep' },
@@ -13,7 +15,7 @@ const details = [
   { icon: CalendarDays, label: 'Duración', value: '3 días' },
   { icon: Timer, label: 'Tiempo diario', value: '2 horas' },
   { icon: Users, label: 'Edad recomendada', value: '6 a 12 años' },
-  { icon: MapPin, label: 'Modalidad', value: 'Presencial' },
+  { icon: MapPin, label: 'Modalidad', value: 'Presencial · Tarija' },
 ]
 
 export default function InfoSection() {
@@ -137,6 +139,53 @@ export default function InfoSection() {
                   Materiales básicos incluidos en el taller.
                 </div>
               </div>
+            </div>
+          </div>
+        </Reveal>
+
+        <Reveal delay={160}>
+          <div
+            id="ubicacion"
+            className="mx-auto mt-8 max-w-5xl overflow-hidden rounded-[2.25rem] border border-ink/[0.08] bg-white p-6 shadow-lift sm:p-8 lg:mt-10 lg:p-10"
+          >
+            <div className="grid items-center gap-6 lg:grid-cols-[0.95fr_1.05fr] lg:gap-10">
+              <div>
+                <div className="flex items-center gap-2 text-sm font-extrabold uppercase tracking-[0.16em] text-ink-mute">
+                  <MapPin className="h-4 w-4 text-coral-deep" aria-hidden="true" />
+                  ¿Dónde nos vemos?
+                </div>
+
+                <h3 className="mt-4 text-2xl font-extrabold leading-tight tracking-[-0.02em] text-ink sm:text-[1.75rem]">
+                  {LOCATION.street}
+                </h3>
+
+                <p className="mt-2 text-base font-bold text-ink-soft">
+                  {LOCATION.neighborhood} · {LOCATION.city}
+                </p>
+
+                <p className="mt-3 text-sm leading-relaxed text-ink-mute">
+                  Zona sobre Av. Belgrano, entre Av. Julio Delio Echazú y Calle Godofredo Arnold.
+                  Al confirmar tu inscripción te compartimos la ubicación exacta por WhatsApp.
+                </p>
+
+                <div className="mt-6 flex flex-wrap items-center gap-3">
+                  <a
+                    href={MAPS_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-primary group w-full sm:w-auto"
+                  >
+                    <MapPin className="h-4 w-4" aria-hidden="true" />
+                    Ver zona en Google Maps
+                    <ExternalLink
+                      className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    />
+                  </a>
+                </div>
+              </div>
+
+              <AreaMap />
             </div>
           </div>
         </Reveal>

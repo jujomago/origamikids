@@ -1,6 +1,7 @@
-import { ArrowUpRight, MessageCircle } from 'lucide-react'
+import { ArrowUpRight, MapPin, MessageCircle } from 'lucide-react'
 import Logo from './ui/Logo'
 import WhatsAppIcon from './WhatsAppIcon'
+import { LOCATION, MAPS_URL } from '../lib/location'
 import {
   WA_ALT_LINK,
   WA_GENERAL_LINK,
@@ -30,6 +31,15 @@ export default function Footer() {
               Tres tardes para descubrir el origami, compartir en grupo y llevarse a casa un pedacito
               de papel convertido en arte.
             </p>
+            <a
+              href={MAPS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-flex items-start gap-2 text-sm font-semibold text-ink-soft transition-colors hover:text-ink"
+            >
+              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-coral-deep" aria-hidden="true" />
+              <span>{LOCATION.fullAddress}</span>
+            </a>
           </div>
 
           <nav aria-label="Enlaces del pie de página">

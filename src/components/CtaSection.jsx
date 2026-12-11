@@ -3,6 +3,7 @@ import Reveal from './ui/Reveal'
 import WhatsAppIcon from './WhatsAppIcon'
 import { CraneOutline, FoldDashes } from './art/Figures'
 import { WA_ALT_LINK, WA_GENERAL_LINK, WA_MESSAGES, waLink } from '../lib/whatsapp'
+import { LOCATION } from '../lib/location'
 
 export default function CtaSection() {
   return (
@@ -74,7 +75,7 @@ export default function CtaSection() {
               </div>
 
               <p className="mt-8 text-[0.7rem] font-bold uppercase tracking-[0.18em] text-paper/55">
-                Taller de Origami · Diciembre 2026
+                Taller de Origami · {LOCATION.shortLabel} · Diciembre 2026
               </p>
             </div>
           </div>

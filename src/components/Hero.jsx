@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
-import { ArrowRight, CalendarDays, Clock3, Scissors, Sparkles, Users } from 'lucide-react'
+import { ArrowRight, CalendarDays, Clock3, MapPin, Scissors, Sparkles, Users } from 'lucide-react'
 import Reveal from './ui/Reveal'
 import { Plane } from './art/Figures'
+import { LOCATION } from '../lib/location'
 
 function HeroVideo() {
   const [autoPlay, setAutoPlay] = useState(true)
@@ -169,7 +170,7 @@ export default function Hero() {
                 <span className="absolute inset-0 rounded-full bg-leaf animate-ping opacity-60" />
                 <span className="relative h-2 w-2 rounded-full bg-leaf" />
               </span>
-              16, 17 y 18 de diciembre · Presencial
+              16, 17 y 18 de diciembre · Presencial · Tarija
             </span>
           </Reveal>
 
@@ -238,6 +239,18 @@ export default function Hero() {
                 <Sparkles className="h-4 w-4 text-sun-deep" aria-hidden="true" />
                 <dt className="sr-only">Nivel</dt>
                 <dd>Desde cero, sin experiencia</dd>
+              </div>
+              <div className="flex items-center gap-2">
+                <MapPin className="h-4 w-4 text-leaf-deep" aria-hidden="true" />
+                <dt className="sr-only">Ubicación</dt>
+                <dd>
+                  <a
+                    href="#ubicacion"
+                    className="underline decoration-sun decoration-2 underline-offset-4 hover:text-ink"
+                  >
+                    {LOCATION.shortLabel}
+                  </a>
+                </dd>
               </div>
             </dl>
           </Reveal>

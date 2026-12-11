@@ -9,6 +9,7 @@ import PricingSection from './components/PricingSection'
 import CtaSection from './components/CtaSection'
 import Footer from './components/Footer'
 import WhatsAppFloat from './components/WhatsAppFloat'
+import BackgroundAudio from './components/BackgroundAudio'
 
 export default function App() {
   return (
@@ -34,6 +35,7 @@ export default function App() {
       </main>
 
       <Footer />
+      <BackgroundAudio />
       <WhatsAppFloat />
     </div>
   )
