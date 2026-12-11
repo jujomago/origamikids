@@ -1,0 +1,140 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --paper: #fbf7ef;
+    --ink: #1f2a24;
+    --coral: #ff6b5e;
+    --sun: #ffc845;
+    --leaf: #2fa36b;
+    --sky: #49b3de;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    overflow-x: hidden;
+  }
+
+  /* Subtle paper grain over the whole page */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0.035;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  ::selection {
+    background: var(--sun);
+    color: var(--ink);
+  }
+
+  :focus-visible {
+    outline: 3px solid #1f6f91;
+    outline-offset: 3px;
+    border-radius: 0.25rem;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-7 lg:px-8;
+  }
+
+  .section-pad {
+    @apply py-16 sm:py-20 lg:py-28;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border border-ink/10 bg-white/70 px-3.5 py-1.5 text-[0.7rem] font-extrabold uppercase tracking-[0.18em] text-ink-soft backdrop-blur;
+  }
+
+  .eyebrow-dot {
+    @apply inline-block h-1.5 w-1.5 rounded-full bg-coral;
+  }
+
+  .btn {
+    @apply inline-flex select-none items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-extrabold leading-none transition-all duration-200 sm:text-base;
+  }
+
+  .btn-primary {
+    @apply btn bg-coral text-ink shadow-hard-small hover:-translate-y-0.5 hover:bg-[#ff7d71] hover:shadow-hard active:translate-y-1 active:shadow-none;
+  }
+
+  .btn-ghost {
+    @apply btn border border-ink/15 bg-white/80 text-ink backdrop-blur hover:-translate-y-0.5 hover:border-ink/25 hover:bg-white;
+  }
+
+  .btn-whatsapp {
+    @apply btn bg-leaf-deep text-white shadow-hard-small hover:-translate-y-0.5 hover:bg-[#175f3d] hover:shadow-hard active:translate-y-1 active:shadow-none;
+  }
+
+  .fold-grid {
+    background-image:
+      repeating-linear-gradient(to right, rgba(31, 42, 36, 0.07) 0 1px, transparent 1px 30px),
+      repeating-linear-gradient(to bottom, rgba(31, 42, 36, 0.07) 0 1px, transparent 1px 30px);
+  }
+
+  .washi-tape {
+    clip-path: polygon(0 12%, 100% 0, 97% 100%, 3% 88%);
+    background: rgba(255, 255, 255, 0.82);
+    box-shadow: 0 1px 2px rgba(31, 42, 36, 0.12);
+  }
+}
+
+/* Scroll reveal — driven by the Reveal component */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
