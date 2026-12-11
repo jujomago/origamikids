@@ -38,11 +38,11 @@ function HeroVideo() {
 
       <div className="relative">
         <div
-          className="absolute inset-x-3 -bottom-4 -top-4 rotate-1 rounded-[2.5rem] border border-ink/10 bg-white/85 shadow-lift"
+          className="absolute inset-x-3 -bottom-4 -top-4 rotate-1 rounded-[2.5rem] border-2 border-ink/10 bg-sun-soft/70"
           aria-hidden="true"
         />
 
-        <div className="relative z-10 overflow-hidden rounded-[1.9rem] border-[6px] border-white bg-ink shadow-[0_32px_60px_-34px_rgba(31,42,36,0.5)] ring-1 ring-ink/10">
+        <div className="relative z-10 overflow-hidden rounded-[1.9rem] border-[6px] border-white bg-ink shadow-[0_8px_0_0_rgba(18,32,51,0.14),0_32px_60px_-34px_rgba(18,32,51,0.45)] ring-2 ring-ink/10">
           <video
             className="aspect-video w-full max-w-full"
             poster="/videoHero-poster.jpg"
@@ -65,13 +65,13 @@ function HeroVideo() {
       </div>
 
       <div className="mt-8 flex flex-wrap items-center justify-center gap-2 sm:mt-9">
-        <span className="inline-flex items-center gap-2 rounded-full border border-ink/10 bg-white/80 px-4 py-2 text-xs font-bold text-ink-soft shadow-[0_10px_24px_-18px_rgba(31,42,36,0.5)]">
+        <span className="inline-flex items-center gap-2 rounded-full border-2 border-ink/10 bg-white px-4 py-2 text-xs font-bold text-ink-soft shadow-[0_3px_0_0_rgba(18,32,51,0.07)]">
           <span className="grid h-6 w-6 place-items-center rounded-full bg-leaf-soft text-leaf-deep">
             <Users className="h-3.5 w-3.5" aria-hidden="true" />
           </span>
           6 a 12 años
         </span>
-        <span className="inline-flex items-center gap-2 rounded-full border border-ink/10 bg-white/80 px-4 py-2 text-xs font-bold text-ink-soft shadow-[0_10px_24px_-18px_rgba(31,42,36,0.5)]">
+        <span className="inline-flex items-center gap-2 rounded-full border-2 border-ink/10 bg-white px-4 py-2 text-xs font-bold text-ink-soft shadow-[0_3px_0_0_rgba(18,32,51,0.07)]">
           <span className="grid h-6 w-6 place-items-center rounded-full bg-coral-soft text-coral-deep">
             <Scissors className="h-3.5 w-3.5" aria-hidden="true" />
           </span>
@@ -82,43 +82,105 @@ function HeroVideo() {
   )
 }
 
+function HeroShapes() {
+  return (
+    <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+      {/* Triángulo doblado */}
+      <svg
+        viewBox="0 0 200 200"
+        className="absolute -left-24 -top-16 h-64 w-64 rotate-[18deg] opacity-80 sm:h-80 sm:w-80"
+      >
+        <polygon points="100,12 190,190 10,190" fill="#FFEDB4" />
+        <polygon points="100,12 100,190 10,190" fill="#FFD870" />
+        <path
+          d="M100 12 L100 190"
+          stroke="#E0A800"
+          strokeWidth="2"
+          strokeDasharray="6 8"
+          opacity=".6"
+        />
+      </svg>
+
+      {/* Cuadrado doblado */}
+      <svg
+        viewBox="0 0 200 200"
+        className="absolute -right-20 top-24 hidden h-52 w-52 -rotate-12 opacity-70 sm:block sm:h-64 sm:w-64"
+      >
+        <rect x="20" y="20" width="160" height="160" rx="8" fill="#D6E7F8" />
+        <polygon points="20,20 180,20 100,100" fill="#B7D9F5" />
+        <polygon points="20,20 100,100 20,180" fill="#9CC4EE" />
+        <path
+          d="M20 180 L100 100 L180 180"
+          fill="none"
+          stroke="#1F5FA8"
+          strokeWidth="2"
+          strokeDasharray="5 7"
+          opacity=".35"
+        />
+        <path d="M20 20 L180 180" stroke="#1F5FA8" strokeWidth="2" strokeDasharray="5 7" opacity=".28" />
+      </svg>
+
+      {/* Rombo doblado */}
+      <svg
+        viewBox="0 0 200 200"
+        className="absolute -left-12 bottom-0 h-44 w-44 rotate-12 opacity-70 sm:h-56 sm:w-56"
+      >
+        <polygon points="100,10 190,100 100,190 10,100" fill="#D3F2E0" />
+        <polygon points="100,10 190,100 100,100" fill="#A8E6C3" />
+        <polygon points="100,100 100,190 10,100" fill="#7FD9A6" />
+        <path
+          d="M100 10 L100 190 M10 100 L190 100"
+          stroke="#196B3B"
+          strokeWidth="2"
+          strokeDasharray="5 7"
+          opacity=".4"
+        />
+      </svg>
+
+      {/* Triángulo lavanda */}
+      <svg
+        viewBox="0 0 200 200"
+        className="absolute -right-14 bottom-6 h-40 w-40 -rotate-6 opacity-70 sm:h-52 sm:w-52"
+      >
+        <polygon points="20,180 100,20 180,180" fill="#E6DEFF" />
+        <polygon points="100,20 100,180 20,180" fill="#C3B4F4" />
+        <path
+          d="M100 20 L100 180"
+          stroke="#4B2FA8"
+          strokeWidth="2"
+          strokeDasharray="5 7"
+          opacity=".4"
+        />
+      </svg>
+    </div>
+  )
+}
+
 export default function Hero() {
   return (
     <section id="inicio" className="relative overflow-hidden pb-10 pt-8 sm:pt-12 lg:pb-20 lg:pt-16">
-      {/* Ambience */}
-      <div
-        className="pointer-events-none absolute -left-40 top-10 h-[420px] w-[420px] rounded-full bg-sun-soft/70 blur-3xl"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute -right-32 top-1/3 h-[380px] w-[380px] rounded-full bg-coral-soft/50 blur-3xl"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-ink/10 to-transparent"
-        aria-hidden="true"
-      />
+      <HeroShapes />
 
       <div className="container-page relative grid items-center gap-8 lg:grid-cols-[1.02fr_0.98fr] lg:gap-10">
         <div className="relative z-10">
           <Reveal>
             <span className="eyebrow">
               <span className="relative flex h-2 w-2">
-                <span className="absolute inset-0 rounded-full bg-coral animate-ping opacity-60" />
-                <span className="relative h-2 w-2 rounded-full bg-coral" />
+                <span className="absolute inset-0 rounded-full bg-leaf animate-ping opacity-60" />
+                <span className="relative h-2 w-2 rounded-full bg-leaf" />
               </span>
               16, 17 y 18 de diciembre · Presencial
             </span>
           </Reveal>
 
           <Reveal delay={80}>
-            <h1 className="mt-5 text-[2.55rem] font-extrabold leading-[0.98] tracking-[-0.035em] sm:text-6xl lg:text-[4.15rem]">
+            <h1 className="mt-5 text-[2.6rem] font-extrabold leading-[0.98] tracking-[-0.02em] sm:text-[3.5rem] lg:text-[4rem]">
               ¡Descubre el{' '}
               <span className="relative inline-block">
                 maravilloso
                 <svg
                   viewBox="0 0 300 24"
-                  className="absolute -bottom-1 left-0 h-3 w-full text-sun"
+                  className="absolute -bottom-1 left-0 h-3.5 w-full text-sun"
                   aria-hidden="true"
                   preserveAspectRatio="none"
                 >
@@ -126,12 +188,15 @@ export default function Hero() {
                     d="M4 16C62 8 132 6 296 12"
                     fill="none"
                     stroke="currentColor"
-                    strokeWidth="7"
+                    strokeWidth="9"
                     strokeLinecap="round"
                   />
                 </svg>
               </span>{' '}
-              mundo del <span className="text-coral-deep">Origami</span>!
+              mundo del{' '}
+              <span className="relative mt-1 inline-block -rotate-1 rounded-2xl border-2 border-ink bg-sun px-3 pb-1 text-ink shadow-[5px_5px_0_0_#122033]">
+                Origami!
+              </span>
             </h1>
           </Reveal>
 

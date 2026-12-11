@@ -34,10 +34,10 @@ export default function Navbar() {
       <div className="container-page">
         <nav
           aria-label="Navegación principal"
-          className={`relative flex items-center justify-between gap-3 rounded-full border px-3 py-2.5 transition-all duration-300 sm:px-4 ${
+          className={`relative flex items-center justify-between gap-3 rounded-full border-2 px-3 py-2.5 transition-all duration-300 sm:px-4 ${
             scrolled || open
-              ? 'border-ink/10 bg-paper/90 shadow-[0_18px_40px_-30px_rgba(31,42,36,0.6)] backdrop-blur-xl'
-              : 'border-transparent bg-paper/60 backdrop-blur-md'
+              ? 'border-ink/15 bg-white/95 shadow-[0_5px_0_0_rgba(18,32,51,0.08)] backdrop-blur-xl'
+              : 'border-ink/10 bg-white/85 shadow-[0_3px_0_0_rgba(18,32,51,0.05)] backdrop-blur-md'
           }`}
         >
           <a
@@ -53,7 +53,7 @@ export default function Navbar() {
               <li key={link.href}>
                 <a
                   href={link.href}
-                  className="rounded-full px-4 py-2 text-sm font-bold text-ink-soft transition-colors hover:bg-ink/[0.05] hover:text-ink"
+                  className="rounded-full px-4 py-2 text-sm font-bold text-ink-soft transition-colors hover:bg-sun-soft hover:text-ink"
                 >
                   {link.label}
                 </a>
@@ -72,7 +72,7 @@ export default function Navbar() {
               aria-expanded={open}
               aria-controls="menu-movil"
               aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
-              className="grid h-11 w-11 place-items-center rounded-full border border-ink/10 bg-white/80 text-ink transition-colors hover:bg-white lg:hidden"
+              className="grid h-11 w-11 place-items-center rounded-full border-2 border-ink/15 bg-white text-ink shadow-[0_3px_0_0_rgba(18,32,51,0.08)] transition-colors hover:bg-sun-tint lg:hidden"
             >
               {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -81,7 +81,7 @@ export default function Navbar() {
 
         <div
           id="menu-movil"
-          className={`absolute inset-x-5 top-[calc(100%+0.5rem)] origin-top rounded-4xl border border-ink/10 bg-paper p-3 shadow-lift transition-all duration-300 sm:inset-x-7 lg:hidden ${
+          className={`absolute inset-x-5 top-[calc(100%+0.5rem)] origin-top rounded-4xl border-2 border-ink/15 bg-white p-3 shadow-[0_6px_0_0_rgba(18,32,51,0.1)] transition-all duration-300 sm:inset-x-7 lg:hidden ${
             open
               ? 'pointer-events-auto translate-y-0 scale-100 opacity-100'
               : 'pointer-events-none -translate-y-2 scale-[0.98] opacity-0'
@@ -93,7 +93,7 @@ export default function Navbar() {
                 <a
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className="flex items-center justify-between rounded-2xl px-4 py-3.5 text-base font-bold text-ink-soft transition-colors hover:bg-white hover:text-ink"
+                  className="flex items-center justify-between rounded-2xl px-4 py-3.5 text-base font-bold text-ink-soft transition-colors hover:bg-sun-tint hover:text-ink"
                 >
                   {link.label}
                   <ArrowUpRight className="h-4 w-4 text-ink-mute" aria-hidden="true" />

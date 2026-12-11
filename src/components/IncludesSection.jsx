@@ -46,7 +46,7 @@ export default function IncludesSection() {
 
             <Reveal delay={160}>
               <div className="relative mt-8 flex items-center gap-4">
-                <PaperFan className="h-24 w-24 shrink-0 rotate-[-12deg] drop-shadow-[0_14px_18px_rgba(31,42,36,0.16)]" />
+                <PaperFan className="h-24 w-24 shrink-0 rotate-[-12deg] drop-shadow-[0_14px_18px_rgba(18,32,51,0.16)]" />
                 <p className="max-w-[13rem] font-hand text-2xl leading-tight text-ink-soft">
                   ¡Las mejores ideas nacen doblando papel!
                 </p>

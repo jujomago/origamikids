@@ -1,4 +1,5 @@
 import Navbar from './components/Navbar'
+import FlightPlane from './components/FlightPlane'
 import Hero from './components/Hero'
 import LearnSection from './components/LearnSection'
 import StyleSection from './components/StyleSection'
@@ -20,6 +21,7 @@ export default function App() {
       </a>
 
       <Navbar />
+      <FlightPlane />
 
       <main id="contenido">
         <Hero />

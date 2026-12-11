@@ -2,7 +2,7 @@ import { Palette, Pencil, Sparkles } from 'lucide-react'
 import Reveal from './ui/Reveal'
 import { Butterfly, Crane, Flower } from './art/Figures'
 
-const swatches = ['#FF6B5E', '#FFC845', '#2FA36B', '#49B3DE', '#8574E4', '#1F2A24']
+const swatches = ['#FF3B63', '#FFC21F', '#2F9E5B', '#1F5FA8', '#7B5AE0', '#122033']
 
 function PencilStick({ color, className = '' }) {
   return (
@@ -10,9 +10,9 @@ function PencilStick({ color, className = '' }) {
       <rect x="4" y="22" width="16" height="82" rx="3" fill={color} />
       <rect x="4" y="22" width="5" height="82" rx="2.5" fill="#fff" opacity=".22" />
       <path d="M4 22h16l-8 14z" fill={color} />
-      <path d="M4 104h16l-8 12z" fill="#F3E3C8" />
-      <path d="M10 110h4l-2 6z" fill="#1F2A24" />
-      <rect x="2" y="96" width="20" height="8" rx="2" fill="#B9C2BC" />
+      <path d="M4 104h16l-8 12z" fill="#F5E6CE" />
+      <path d="M10 110h4l-2 6z" fill="#122033" />
+      <rect x="2" y="96" width="20" height="8" rx="2" fill="#C3CDD9" />
     </svg>
   )
 }
@@ -60,7 +60,7 @@ export default function StyleSection() {
               aria-hidden="true"
               preserveAspectRatio="xMaxYMin slice"
             >
-              <g fill="none" stroke="#FBF7EF" strokeWidth="1.5" strokeDasharray="5 9">
+              <g fill="none" stroke="#FFFFFF" strokeWidth="1.5" strokeDasharray="5 9">
                 <path d="M120 0 L400 280 M0 120 L280 400 M280 0 L400 120 M0 280 L120 400" />
                 <circle cx="300" cy="90" r="150" />
               </g>
@@ -153,9 +153,9 @@ export default function StyleSection() {
                   className="absolute bottom-[30%] left-[0%] z-30 w-[17%] -rotate-12 drop-shadow-[0_10px_14px_rgba(0,0,0,0.3)] animate-float"
                 />
 
-                <PencilStick color="#FFC845" className="absolute -right-2 bottom-[6%] z-30 h-32 rotate-[18deg]" />
-                <PencilStick color="#FF6B5E" className="absolute -right-8 bottom-[4%] z-20 h-28 rotate-[30deg]" />
-                <PencilStick color="#49B3DE" className="absolute -right-12 bottom-[2%] z-10 h-24 rotate-[42deg]" />
+                <PencilStick color="#FFC21F" className="absolute -right-2 bottom-[6%] z-30 h-32 rotate-[18deg]" />
+                <PencilStick color="#FF3B63" className="absolute -right-8 bottom-[4%] z-20 h-28 rotate-[30deg]" />
+                <PencilStick color="#2E74BC" className="absolute -right-12 bottom-[2%] z-10 h-24 rotate-[42deg]" />
 
                 <ColorCard />
               </div>
