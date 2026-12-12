@@ -62,7 +62,8 @@ curso-origami/
 │  ├─ videoHero.mp4           # Video original (no se sirve en la página)
 │  ├─ videoHero-web.mp4       # Versión optimizada usada en el hero
 │  ├─ videoHero-poster.jpg    # Poster que se muestra mientras carga el video
-│  └─ robots.txt
+│  ├─ robots.txt
+│  └─ sitemap.xml             # Sitemap con la URL pública del taller
 ├─ src/
 │  ├─ components/
 │  │  ├─ art/
@@ -288,7 +289,11 @@ vercel --prod
 - Contraste revisado para textos y botones sobre fondos claros y oscuros.
 - `prefers-reduced-motion`: desactiva animaciones y transiciones, el paralaje, el avión de papel y el autoplay del video.
 - El avión y las figuras geométricas son `aria-hidden` y no interfieren con el foco ni con los clics.
-- Metadatos de título, descripción, Open Graph, Twitter Card, favicon y `theme-color`.
+- Título (55 caracteres) y descripción (156) con «Tarija» en español; Open Graph y Twitter Card replican el título y adaptan la descripción.
+- `canonical`, `robots`, `geo.region` (BO-T), `geo.placename`, `geo.position` y `ICBM` para SEO local.
+- Datos estructurados JSON-LD de tipo `Event` con fechas, ubicación, edades y las dos opciones de precio.
+- `public/sitemap.xml` referenciado desde `public/robots.txt`.
+- Los 9 tiles del mapa usan `alt=""` a propósito: son decorativos y el contenedor ya expone `role="img"` con un `aria-label` descriptivo.
 - El video tiene `aria-label`, controles nativos y poster; las ilustraciones SVG usan `role="img"` o `aria-hidden` según corresponda.
 
 ## Rendimiento
