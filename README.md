@@ -54,8 +54,10 @@ curso-origami/
 │  ├─ apple-touch-icon.png
 │  ├─ og-image.svg
 │  ├─ og-image.png
-│  ├─ og-image2.jpg              # Póster original en alta resolución (2720×1530)
-│  ├─ og-image2-1200x630.jpg     # Versión optimizada para Open Graph
+│  ├─ otroog.jpg                 # Póster actual en alta resolución (2720×1530)
+│  ├─ otroog-1200x630.jpg        # Imagen actual para Open Graph
+│  ├─ og-image2.jpg              # Póster anterior (respaldo)
+│  ├─ og-image2-1200x630.jpg     # Versión OG anterior (respaldo)
 │  ├─ bgm-origami.mp3         # Música ambiental opcional (se activa a mano)
 │  ├─ videoHero.mp4           # Video original (no se sirve en la página)
 │  ├─ videoHero-web.mp4       # Versión optimizada usada en el hero
@@ -259,20 +261,20 @@ vercel --prod
    ```html
    <link rel="canonical" href="https://origamikids.vercel.app/" />
    <meta property="og:url" content="https://origamikids.vercel.app/" />
-   <meta property="og:image" content="https://origamikids.vercel.app/og-image2-1200x630.jpg" />
-   <meta name="twitter:image" content="https://origamikids.vercel.app/og-image2-1200x630.jpg" />
+   <meta property="og:image" content="https://origamikids.vercel.app/otroog-1200x630.jpg" />
+   <meta name="twitter:image" content="https://origamikids.vercel.app/otroog-1200x630.jpg" />
    ```
 2. Verifica que el número de WhatsApp sea el correcto.
 3. Comprueba las fechas, precios y mensajes.
 4. Ejecuta `npm run build` y revisa `npm run preview` antes de desplegar.
 
-> `public/og-image2-1200x630.jpg` es la imagen que se comparte en WhatsApp y redes. Se genera desde el póster raster `public/og-image2.jpg` (2720×1530). No conviene convertirla a SVG: al ser una ilustración raster, la vectorización automática pierde detalle, y las vistas previas de WhatsApp/Facebook no admiten SVG. Para regenerarla:
+> `public/otroog-1200x630.jpg` es la imagen que se comparte en WhatsApp y redes. Se genera desde el póster raster `public/otroog.jpg` (2720×1530). No conviene convertirla a SVG: al ser una ilustración raster, la vectorización automática pierde detalle, y las vistas previas de WhatsApp/Facebook no admiten SVG. Para regenerarla:
 >
 > ```bash
-> ffmpeg -y -i public/og-image2.jpg -filter_complex "[0:v]scale=1200:630:force_original_aspect_ratio=increase,crop=1200:630,gblur=sigma=45,eq=brightness=-0.05[bg];[0:v]scale=1120:630:flags=lanczos[fg];[bg][fg]overlay=(W-w)/2:0" -frames:v 1 -q:v 2 public/og-image2-1200x630.jpg
+> ffmpeg -y -i public/otroog.jpg -vf "scale=1200:-1:flags=lanczos,crop=1200:630:0:45" -frames:v 1 -q:v 2 public/otroog-1200x630.jpg
 > ```
 >
-> El antiguo `public/og-image.svg` (diseño vectorial hecho a mano) y su export `og-image.png` se conservan como respaldo.
+> El recorte quita solo una franja del borde superior para pasar de 16:9 a 1.91:1; el texto y las figuras se conservan. El antiguo `public/og-image.svg` (diseño vectorial hecho a mano) y su export `og-image.png` se conservan como respaldo.
 
 ---
 
