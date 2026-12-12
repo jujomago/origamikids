@@ -22,7 +22,6 @@ function areaDiameterPx(lat, zoom, radiusMeters) {
 
 export default function AreaMap() {
   const [zoom, setZoom] = useState(16)
-  const [useOsmFallback, setUseOsmFallback] = useState(false)
 
   const { lat, lng } = LOCATION.areaCenter
   const { x, y } = latLngToTilePoint(lat, lng, zoom)
@@ -51,9 +50,7 @@ export default function AreaMap() {
           offsets.map((dx) => {
             const tx = centerTileX + dx
             const ty = centerTileY + dy
-            const src = useOsmFallback
-              ? `https://tile.openstreetmap.org/${zoom}/${tx}/${ty}.png`
-              : `https://basemaps.cartocdn.com/rastertiles/voyager/${zoom}/${tx}/${ty}.png`
+            const src = `https://tile.openstreetmap.org/${zoom}/${tx}/${ty}.png`
 
             return (
               <img
@@ -64,9 +61,6 @@ export default function AreaMap() {
                 height={TILE_SIZE}
                 loading="lazy"
                 decoding="async"
-                onError={() => {
-                  if (!useOsmFallback) setUseOsmFallback(true)
-                }}
                 className="absolute max-w-none"
                 style={{
                   left: (dx + 1) * TILE_SIZE,
