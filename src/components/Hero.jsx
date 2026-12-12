@@ -1,6 +1,13 @@
 import { useEffect, useState } from 'react'
 import { ArrowRight, CalendarDays, Clock3, MapPin, Scissors, Sparkles, Users } from 'lucide-react'
 import Reveal from './ui/Reveal'
+import {
+  FoldRhombus,
+  FoldSquare,
+  FoldTriangle,
+  FoldTriangleLavender,
+  ParallaxShape,
+} from './ui/PaperShapes'
 import { Plane } from './art/Figures'
 import { LOCATION } from '../lib/location'
 
@@ -87,72 +94,36 @@ function HeroShapes() {
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
       {/* Triángulo doblado */}
-      <svg
-        viewBox="0 0 200 200"
-        className="absolute -left-24 -top-16 h-64 w-64 rotate-[18deg] opacity-80 sm:h-80 sm:w-80"
-      >
-        <polygon points="100,12 190,190 10,190" fill="#FFEDB4" />
-        <polygon points="100,12 100,190 10,190" fill="#FFD870" />
-        <path
-          d="M100 12 L100 190"
-          stroke="#E0A800"
-          strokeWidth="2"
-          strokeDasharray="6 8"
-          opacity=".6"
-        />
-      </svg>
+      <ParallaxShape speed={78} tilt={3.4} className="-left-24 -top-16 h-64 w-64 sm:h-80 sm:w-80">
+        <FoldTriangle className="h-full w-full rotate-[18deg] opacity-60 sm:opacity-80" />
+      </ParallaxShape>
 
       {/* Cuadrado doblado */}
-      <svg
-        viewBox="0 0 200 200"
-        className="absolute -right-20 top-24 hidden h-52 w-52 -rotate-12 opacity-70 sm:block sm:h-64 sm:w-64"
+      <ParallaxShape
+        speed={-64}
+        tilt={-2.8}
+        className="-right-24 top-24 hidden h-60 w-60 lg:block lg:h-64 lg:w-64"
       >
-        <rect x="20" y="20" width="160" height="160" rx="8" fill="#D6E7F8" />
-        <polygon points="20,20 180,20 100,100" fill="#B7D9F5" />
-        <polygon points="20,20 100,100 20,180" fill="#9CC4EE" />
-        <path
-          d="M20 180 L100 100 L180 180"
-          fill="none"
-          stroke="#1F5FA8"
-          strokeWidth="2"
-          strokeDasharray="5 7"
-          opacity=".35"
-        />
-        <path d="M20 20 L180 180" stroke="#1F5FA8" strokeWidth="2" strokeDasharray="5 7" opacity=".28" />
-      </svg>
+        <FoldSquare className="h-full w-full -rotate-12 opacity-70" />
+      </ParallaxShape>
 
       {/* Rombo doblado */}
-      <svg
-        viewBox="0 0 200 200"
-        className="absolute -left-12 bottom-0 h-44 w-44 rotate-12 opacity-70 sm:h-56 sm:w-56"
+      <ParallaxShape
+        speed={54}
+        tilt={2.2}
+        className="-left-12 bottom-0 h-44 w-44 sm:h-56 sm:w-56"
       >
-        <polygon points="100,10 190,100 100,190 10,100" fill="#D3F2E0" />
-        <polygon points="100,10 190,100 100,100" fill="#A8E6C3" />
-        <polygon points="100,100 100,190 10,100" fill="#7FD9A6" />
-        <path
-          d="M100 10 L100 190 M10 100 L190 100"
-          stroke="#196B3B"
-          strokeWidth="2"
-          strokeDasharray="5 7"
-          opacity=".4"
-        />
-      </svg>
+        <FoldRhombus className="h-full w-full rotate-12 opacity-60 sm:opacity-70" />
+      </ParallaxShape>
 
       {/* Triángulo lavanda */}
-      <svg
-        viewBox="0 0 200 200"
-        className="absolute -right-14 bottom-6 h-40 w-40 -rotate-6 opacity-70 sm:h-52 sm:w-52"
+      <ParallaxShape
+        speed={-70}
+        tilt={-3}
+        className="-right-14 bottom-6 h-40 w-40 sm:h-52 sm:w-52"
       >
-        <polygon points="20,180 100,20 180,180" fill="#E6DEFF" />
-        <polygon points="100,20 100,180 20,180" fill="#C3B4F4" />
-        <path
-          d="M100 20 L100 180"
-          stroke="#4B2FA8"
-          strokeWidth="2"
-          strokeDasharray="5 7"
-          opacity=".4"
-        />
-      </svg>
+        <FoldTriangleLavender className="h-full w-full -rotate-6 opacity-60 sm:opacity-70" />
+      </ParallaxShape>
     </div>
   )
 }

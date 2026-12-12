@@ -13,6 +13,7 @@ Landing page responsive para promocionar un taller presencial de origami para ni
 - [Tailwind CSS 3](https://tailwindcss.com/) con configuración personalizada
 - [Lucide React](https://lucide.dev/) para iconografía
 - Ilustraciones de origami propias en SVG (sin imágenes externas)
+- Animaciones con CSS, `IntersectionObserver` y `requestAnimationFrame` (sin librerías)
 - Sin backend, sin base de datos y sin formularios
 
 ---
@@ -53,6 +54,7 @@ curso-origami/
 │  ├─ apple-touch-icon.png
 │  ├─ og-image.svg
 │  ├─ og-image.png
+│  ├─ bgm-origami.mp3         # Música ambiental opcional (se activa a mano)
 │  ├─ videoHero.mp4           # Video original (no se sirve en la página)
 │  ├─ videoHero-web.mp4       # Versión optimizada usada en el hero
 │  ├─ videoHero-poster.jpg    # Poster que se muestra mientras carga el video
@@ -63,8 +65,12 @@ curso-origami/
 │  │  │  └─ Figures.jsx        # Ilustraciones SVG: grulla, rana, mariposa, zorro...
 │  │  ├─ ui/
 │  │  │  ├─ Logo.jsx
+│  │  │  ├─ PaperShapes.jsx    # Figuras geométricas + paralaje al hacer scroll
 │  │  │  ├─ Reveal.jsx         # Animación de aparición con IntersectionObserver
 │  │  │  └─ SectionHeading.jsx
+│  │  ├─ AreaMap.jsx           # Mapa de la zona con tiles de OpenStreetMap
+│  │  ├─ BackgroundAudio.jsx   # Reproductor de música ambiental
+│  │  ├─ FlightPlane.jsx       # Avión de papel que vuela por toda la página
 │  │  ├─ Navbar.jsx
 │  │  ├─ Hero.jsx
 │  │  ├─ LearnSection.jsx      # ¿Qué aprenderán?
@@ -77,6 +83,7 @@ curso-origami/
 │  │  ├─ WhatsAppFloat.jsx     # Botón flotante de WhatsApp
 │  │  └─ WhatsAppIcon.jsx
 │  ├─ lib/
+│  │  ├─ location.js           # Zona del taller y enlaces a Google Maps
 │  │  └─ whatsapp.js           # Número, mensajes y generador de enlaces wa.me
 │  ├─ App.jsx
 │  ├─ index.css
@@ -129,14 +136,37 @@ Los botones abren WhatsApp en una pestaña nueva con el mensaje ya escrito.
 
 ## Personalizar el diseño
 
-### Colores y tipografías
+### Paleta y tipografías
 
 - Paleta, sombras, radios y animaciones: `tailwind.config.js`.
-- Estilos base, textura de papel, botones y utilidades: `src/index.css`.
+- Estilos base, cuadrícula de papel, botones y utilidades: `src/index.css`.
 - Tipografías de Google Fonts: `index.html`
-  - **Bricolage Grotesque** (títulos)
+  - **Baloo 2** (títulos)
   - **Manrope** (texto)
   - **Caveat** (detalles escritos a mano)
+
+| Color    | Hex       | Uso                                        |
+| -------- | --------- | ------------------------------------------ |
+| Papel    | `#FFFFFF` | Fondo general                              |
+| Tinta    | `#122033` | Textos y bordes                            |
+| Sol      | `#FFC21F` | CTA principal y resaltado «Origami!»       |
+| Coral    | `#FF3B63` | Acentos pequeños                           |
+| Hoja     | `#2F9E5B` | WhatsApp, precios y detalles naturales     |
+| Cielo    | `#1F5FA8` | Líneas de la cuadrícula y acentos          |
+| Uva      | `#7B5AE0` | Detalles decorativos                       |
+
+El fondo es blanco con una cuadrícula fina azul (26 px) y una cuadrícula mayor (130 px), simulando una hoja de papel. Encima hay un grano muy sutil generado con SVG.
+
+### Geometría de papel y paralaje
+
+- Las figuras (triángulos, cuadrados, rombos y triángulos lavanda) viven en `src/components/ui/PaperShapes.jsx`.
+- `ParallaxShape` las desplaza y gira levemente con el scroll. Todas comparten un único listener y un único `requestAnimationFrame` para no castigar el rendimiento.
+- El hero usa las cuatro figuras; «¿Qué aprenderán?» y «Precios» reutilizan algunas en los márgenes (visibles desde 1280 px).
+- Con `prefers-reduced-motion` las figuras se quedan quietas.
+
+### Avión de papel animado
+
+`src/components/FlightPlane.jsx` dibuja un dardo de origami amarillo que cruza la pantalla de izquierda a derecha de forma autónoma (sin depender del scroll). Vuela en un ciclo de 17 s con una trayectoria ondulada y rota siguiendo la dirección del movimiento. Es decorativo (`aria-hidden`), no bloquea clics y se oculta con `prefers-reduced-motion`.
 
 ### Contenido
 
@@ -162,6 +192,14 @@ Para reemplazarlo, coloca el nuevo archivo en `public/` y actualiza las rutas en
 ffmpeg -i public/videoHero.mp4 -c:v libx264 -preset slow -crf 27 -vf "scale=1280:720" -c:a aac -b:a 96k -movflags +faststart public/videoHero-web.mp4
 ffmpeg -ss 5 -i public/videoHero.mp4 -frames:v 1 -q:v 3 public/videoHero-poster.jpg
 ```
+
+### Música ambiental
+
+`src/components/BackgroundAudio.jsx` reproduce `public/bgm-origami.mp3` en bucle al 24 % de volumen:
+
+- El navegador puede bloquear el autoplay; en ese caso la música empieza con la primera interacción de la persona.
+- El botón flotante «Música / Música off» permite silenciarla o volver a activarla.
+- Si alguien activa el sonido del video del hero, la música se pausa sola y se reanuda al silenciarlo.
 
 ---
 
@@ -213,7 +251,8 @@ vercel --prod
 - Menú móvil con `aria-expanded`, `aria-controls`, cierre con `Escape` y al elegir un enlace.
 - Ilustraciones SVG con `role="img"` y `aria-label`; elementos decorativos con `aria-hidden`.
 - Contraste revisado para textos y botones sobre fondos claros y oscuros.
-- `prefers-reduced-motion`: desactiva animaciones y transiciones, y evita el autoplay del video.
+- `prefers-reduced-motion`: desactiva animaciones y transiciones, el paralaje, el avión de papel y el autoplay del video.
+- El avión y las figuras geométricas son `aria-hidden` y no interfieren con el foco ni con los clics.
 - Metadatos de título, descripción, Open Graph, Twitter Card, favicon y `theme-color`.
 - El video tiene `aria-label`, controles nativos y poster; las ilustraciones SVG usan `role="img"` o `aria-hidden` según corresponda.
 
@@ -221,6 +260,7 @@ vercel --prod
 
 - Solo React, React DOM y lucide-react como dependencias de producción.
 - Sin librerías de animación: las apariciones usan `IntersectionObserver` + CSS.
+- El paralaje comparte un único listener de scroll y un solo `requestAnimationFrame` entre todas las figuras.
 - Sin fuentes ni imágenes de terceros más allá de Google Fonts.
 - Video local optimizado (~2.6 MB) con poster de ~90 KB y `preload="metadata"`.
 - CSS y JS minificados por Vite; assets con hash y caché inmutable en Vercel.
@@ -231,5 +271,6 @@ vercel --prod
 ## Notas
 
 - El proyecto no incluye backend, base de datos ni envío de correos.
-- No se muestra dirección física ni disponibilidad de cupos, tal como se solicitó.
+- Se muestra la zona del taller (Barrio Juan XXIII, Tarija) y un mapa aproximado; la ubicación exacta se comparte por WhatsApp al confirmar la inscripción.
+- No se muestra disponibilidad de cupos.
 - Las ilustraciones de origami son originales y forman parte del código del proyecto.

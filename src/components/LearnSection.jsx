@@ -1,6 +1,7 @@
 import { ArrowUpRight } from 'lucide-react'
 import Reveal from './ui/Reveal'
 import SectionHeading from './ui/SectionHeading'
+import { FoldRhombus, FoldTriangleLavender, ParallaxShape } from './ui/PaperShapes'
 import { Boat, Crane, Flower, Frog } from './art/Figures'
 
 const items = [
@@ -52,8 +53,17 @@ const items = [
 
 export default function LearnSection() {
   return (
-    <section id="aprender" className="section-pad relative">
-      <div className="container-page">
+    <section id="aprender" className="section-pad relative overflow-hidden">
+      <div className="pointer-events-none absolute inset-0 hidden xl:block" aria-hidden="true">
+        <ParallaxShape speed={62} tilt={2.4} className="-left-16 top-24 h-40 w-40">
+          <FoldTriangleLavender className="h-full w-full rotate-[16deg] opacity-60" />
+        </ParallaxShape>
+        <ParallaxShape speed={-48} tilt={-2} className="-right-12 bottom-10 h-36 w-36">
+          <FoldRhombus className="h-full w-full -rotate-12 opacity-60" />
+        </ParallaxShape>
+      </div>
+
+      <div className="container-page relative z-10">
         <SectionHeading
           eyebrow="¿Qué aprenderán?"
           title="¡De una hoja de papel a una gran creación!"

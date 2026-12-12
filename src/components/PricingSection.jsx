@@ -1,6 +1,7 @@
 import { Check, Cookie, MessageCircle, Scissors } from 'lucide-react'
 import Reveal from './ui/Reveal'
 import SectionHeading from './ui/SectionHeading'
+import { FoldSquare, FoldTriangle, ParallaxShape } from './ui/PaperShapes'
 import WhatsAppIcon from './WhatsAppIcon'
 import { WA_MESSAGES, waLink } from '../lib/whatsapp'
 
@@ -50,8 +51,17 @@ const plans = [
 
 export default function PricingSection() {
   return (
-    <section id="precios" className="section-pad">
-      <div className="container-page">
+    <section id="precios" className="section-pad relative overflow-hidden">
+      <div className="pointer-events-none absolute inset-0 hidden xl:block" aria-hidden="true">
+        <ParallaxShape speed={-56} tilt={-2.6} className="-left-14 top-32 h-44 w-44">
+          <FoldSquare className="h-full w-full rotate-12 opacity-55" />
+        </ParallaxShape>
+        <ParallaxShape speed={64} tilt={2.4} className="-right-12 bottom-24 h-40 w-40">
+          <FoldTriangle className="h-full w-full -rotate-12 opacity-65" />
+        </ParallaxShape>
+      </div>
+
+      <div className="container-page relative z-10">
         <SectionHeading
           eyebrow="Precios"
           title="Elige tu opción y reserva tu lugar"
