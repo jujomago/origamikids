@@ -3,10 +3,12 @@ import Reveal from './ui/Reveal'
 import SectionHeading from './ui/SectionHeading'
 import { FoldSquare, FoldTriangle, ParallaxShape } from './ui/PaperShapes'
 import WhatsAppIcon from './WhatsAppIcon'
+import { trackWhatsApp } from '../lib/analytics'
 import { WA_MESSAGES, waLink } from '../lib/whatsapp'
 
 const plans = [
   {
+    id: 'taller',
     tag: 'Opción 1',
     name: 'Taller',
     description: 'La experiencia completa de tres tardes creativas.',
@@ -27,6 +29,7 @@ const plans = [
     fold: 'bg-sky-soft/50',
   },
   {
+    id: 'merienda',
     tag: 'Opción 2',
     name: 'Taller + merienda',
     description: 'Todo el taller, más una merienda para recargar energía.',
@@ -119,6 +122,7 @@ export default function PricingSection() {
                     href={waLink(plan.message)}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => trackWhatsApp('pricing', plan.id)}
                     className="btn-whatsapp mt-7 w-full !text-sm"
                   >
                     <WhatsAppIcon className="h-[18px] w-[18px]" />
@@ -138,6 +142,7 @@ export default function PricingSection() {
               href={waLink()}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackWhatsApp('pricing', 'general')}
               className="font-bold text-ink underline decoration-sun decoration-2 underline-offset-4 hover:text-leaf-deep"
             >
               679 67091

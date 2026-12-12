@@ -10,6 +10,7 @@ import {
 } from './ui/PaperShapes'
 import { Plane } from './art/Figures'
 import { LOCATION } from '../lib/location'
+import { trackCta } from '../lib/analytics'
 
 function HeroVideo() {
   const [autoPlay, setAutoPlay] = useState(true)
@@ -181,14 +182,22 @@ export default function Hero() {
 
           <Reveal delay={240}>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <a href="#precios" className="btn-primary group w-full sm:w-auto">
+              <a
+                href="#precios"
+                onClick={() => trackCta('hero', 'precios')}
+                className="btn-primary group w-full sm:w-auto"
+              >
                 ¡Quiero inscribirme!
                 <ArrowRight
                   className="h-4 w-4 transition-transform group-hover:translate-x-1"
                   aria-hidden="true"
                 />
               </a>
-              <a href="#aprender" className="btn-ghost w-full sm:w-auto">
+              <a
+                href="#aprender"
+                onClick={() => trackCta('hero', 'aprender')}
+                className="btn-ghost w-full sm:w-auto"
+              >
                 Conocer el taller
               </a>
             </div>

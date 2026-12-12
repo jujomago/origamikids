@@ -2,6 +2,7 @@ import { Sparkles } from 'lucide-react'
 import Reveal from './ui/Reveal'
 import WhatsAppIcon from './WhatsAppIcon'
 import { CraneOutline, FoldDashes } from './art/Figures'
+import { trackWhatsApp } from '../lib/analytics'
 import { WA_ALT_LINK, WA_GENERAL_LINK, WA_MESSAGES, waLink } from '../lib/whatsapp'
 import { LOCATION } from '../lib/location'
 
@@ -45,6 +46,7 @@ export default function CtaSection() {
                   href={WA_GENERAL_LINK}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackWhatsApp('cta', 'general')}
                   className="btn group w-full !bg-sun !text-ink shadow-[0_6px_0_0_rgba(0,0,0,0.28)] hover:-translate-y-0.5 hover:!bg-[#ffd166] active:translate-y-1 active:shadow-none sm:w-auto sm:!px-8 sm:!py-4"
                 >
                   <WhatsAppIcon className="h-5 w-5" />
@@ -56,6 +58,7 @@ export default function CtaSection() {
                     href={waLink(WA_MESSAGES.general)}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => trackWhatsApp('cta_phone', 'general')}
                     className="font-bold text-paper underline decoration-sun decoration-2 underline-offset-4 hover:text-sun"
                   >
                     679 67091
@@ -66,6 +69,7 @@ export default function CtaSection() {
                       href={WA_ALT_LINK}
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={() => trackWhatsApp('cta_phone_alt', 'general')}
                       className="font-bold text-paper underline decoration-sun decoration-2 underline-offset-4 hover:text-sun"
                     >
                       729 48528

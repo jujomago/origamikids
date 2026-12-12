@@ -83,6 +83,7 @@ curso-origami/
 │  │  ├─ WhatsAppFloat.jsx     # Botón flotante de WhatsApp
 │  │  └─ WhatsAppIcon.jsx
 │  ├─ lib/
+│  │  ├─ analytics.js          # Google Analytics 4 y eventos
 │  │  ├─ location.js           # Zona del taller y enlaces a Google Maps
 │  │  └─ whatsapp.js           # Número, mensajes y generador de enlaces wa.me
 │  ├─ App.jsx
@@ -200,6 +201,30 @@ ffmpeg -ss 5 -i public/videoHero.mp4 -frames:v 1 -q:v 3 public/videoHero-poster.
 - El navegador puede bloquear el autoplay; en ese caso la música empieza con la primera interacción de la persona.
 - El botón flotante «Música / Música off» permite silenciarla o volver a activarla.
 - Si alguien activa el sonido del video del hero, la música se pausa sola y se reanuda al silenciarlo.
+
+### Google Analytics
+
+La analítica se carga de forma directa (sin banner) porque el público es local. Solo se activa si existe la variable `VITE_GA_ID`:
+
+1. Crea una propiedad **GA4** en [analytics.google.com](https://analytics.google.com) y un flujo de datos web para `https://origamikids.vercel.app`.
+2. Copia el **ID de medición** (`G-XXXXXXXXXX`).
+3. En local, crea `.env.local` con:
+   ```bash
+   VITE_GA_ID=G-XXXXXXXXXX
+   ```
+4. En Vercel, agrega `VITE_GA_ID` en **Settings → Environment Variables** (producción) y vuelve a desplegar.
+
+Eventos personalizados que envía la página:
+
+| Evento           | Parámetros                          | Cuándo se dispara                          |
+| ---------------- | ----------------------------------- | ------------------------------------------ |
+| `whatsapp_click` | `placement`, `plan`                 | Clic en cualquier enlace a WhatsApp        |
+| `cta_click`      | `placement`, `target`               | Clic en CTAs internos (hero, navbar)       |
+| `maps_click`     | `placement`                         | Clic en «Ver zona en Google Maps»          |
+
+Para verlos como conversiones, marca `whatsapp_click` como evento clave en GA4 → Administrar → Eventos. Si quieres usarlos en informes, regístralos como dimensiones personalizadas.
+
+> Si en el futuro la página empieza a recibir público de la UE o se usan anuncios internacionales, conviene añadir un banner de consentimiento y cargar GA solo tras la aceptación.
 
 ---
 

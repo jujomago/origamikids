@@ -3,6 +3,7 @@ import Reveal from './ui/Reveal'
 import SectionHeading from './ui/SectionHeading'
 import { Plane } from './art/Figures'
 import AreaMap from './AreaMap'
+import { trackMaps } from '../lib/analytics'
 import { LOCATION, MAPS_URL } from '../lib/location'
 
 const days = [
@@ -173,6 +174,7 @@ export default function InfoSection() {
                     href={MAPS_URL}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => trackMaps('info')}
                     className="btn-primary group w-full sm:w-auto"
                   >
                     <MapPin className="h-4 w-4" aria-hidden="true" />

@@ -1,4 +1,5 @@
 import WhatsAppIcon from './WhatsAppIcon'
+import { trackWhatsApp } from '../lib/analytics'
 import { WA_GENERAL_LINK } from '../lib/whatsapp'
 
 export default function WhatsAppFloat() {
@@ -7,6 +8,7 @@ export default function WhatsAppFloat() {
       href={WA_GENERAL_LINK}
       target="_blank"
       rel="noopener noreferrer"
+      onClick={() => trackWhatsApp('float', 'general')}
       aria-label="Inscríbete al taller por WhatsApp"
       className="group fixed bottom-4 right-4 z-50 inline-flex h-14 w-14 items-center justify-center gap-2.5 rounded-full bg-leaf-deep p-0 text-white shadow-[0_18px_35px_-12px_rgba(27,110,71,0.7)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#175f3d] focus-visible:outline-offset-4 sm:bottom-6 sm:right-6 sm:h-auto sm:w-auto sm:px-5 sm:py-4"
     >

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
 import Logo from './ui/Logo'
+import { trackCta } from '../lib/analytics'
 
 const links = [
   { label: 'El taller', href: '#aprender' },
@@ -62,7 +63,11 @@ export default function Navbar() {
           </ul>
 
           <div className="flex items-center gap-2">
-            <a href="#inscripciones" className="btn-primary hidden !px-5 !py-3 sm:inline-flex">
+            <a
+              href="#inscripciones"
+              onClick={() => trackCta('navbar', 'inscripciones')}
+              className="btn-primary hidden !px-5 !py-3 sm:inline-flex"
+            >
               Inscribirme
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </a>
@@ -103,7 +108,10 @@ export default function Navbar() {
           </ul>
           <a
             href="#inscripciones"
-            onClick={() => setOpen(false)}
+            onClick={() => {
+              trackCta('navbar_mobile', 'inscripciones')
+              setOpen(false)
+            }}
             className="btn-primary mt-2 w-full"
           >
             Reservar mi cupo
